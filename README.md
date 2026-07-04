@@ -14,7 +14,8 @@ voi tu khoa tiep theo.
 .\edge-auto-search.ps1
 ```
 
-Mac dinh tool tu dong go vao Edge va cho 5 giay giua moi lan search.
+Mac dinh tool tu dong go vao Edge, delay moi ky tu random 120-200ms, va cho
+random 3-6 giay giua moi lan search.
 
 ## Tuy chon
 
@@ -24,19 +25,19 @@ Dung Google khi mo truc tiep bang URL:
 .\edge-auto-search.ps1 -OpenDirectUrl -SearchEngine Google
 ```
 
-Doi thoi gian cho:
+Doi khoang thoi gian cho giua moi lan search:
 
 ```powershell
-.\edge-auto-search.ps1 -DelaySeconds 12
+.\edge-auto-search.ps1 -MinDelaySeconds 5 -MaxDelaySeconds 10
 ```
 
-Chinh toc do nhap tung ky tu:
+Chinh khoang toc do nhap tung ky tu:
 
 ```powershell
-.\edge-auto-search.ps1 -TypingDelayMilliseconds 250
+.\edge-auto-search.ps1 -MinTypingDelayMilliseconds 200 -MaxTypingDelayMilliseconds 350
 ```
 
-So cang lon thi go cang cham. Mac dinh la 120 mili giay moi ky tu.
+So cang lon thi go cang cham. Mac dinh random 120-200 mili giay moi ky tu.
 
 Dan ca tu khoa ngay lap tuc, nhanh hon nhap tung ky tu:
 

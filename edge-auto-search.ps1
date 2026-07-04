@@ -1,7 +1,9 @@
 param(
     [string]$QueriesPath = (Join-Path $PSScriptRoot "queries.txt"),
-    [int]$DelaySeconds = 4,
-    [int]$TypingDelayMilliseconds = 120,
+    [int]$MinDelaySeconds = 3,
+    [int]$MaxDelaySeconds = 6,
+    [int]$MinTypingDelayMilliseconds = 120,
+    [int]$MaxTypingDelayMilliseconds = 200,
     [ValidateSet("Bing", "Google", "DuckDuckGo")]
     [string]$SearchEngine = "Bing",
     [switch]$OpenDirectUrl,
@@ -43,8 +45,9 @@ function Send-TextSlow {
     param([Parameter(Mandatory)] [string]$Text)
 
     foreach ($character in $Text.ToCharArray()) {
+        $typingDelay = Get-Random -Minimum $MinTypingDelayMilliseconds -Maximum ($MaxTypingDelayMilliseconds + 1)
         [System.Windows.Forms.SendKeys]::SendWait([string]$character)
-        Start-Sleep -Milliseconds $TypingDelayMilliseconds
+        Start-Sleep -Milliseconds $typingDelay
     }
 }
 
@@ -60,6 +63,14 @@ if (-not $queries) {
     throw "No queries found in: $QueriesPath"
 }
 
+if ($MinDelaySeconds -gt $MaxDelaySeconds) {
+    throw "MinDelaySeconds must be less than or equal to MaxDelaySeconds."
+}
+
+if ($MinTypingDelayMilliseconds -gt $MaxTypingDelayMilliseconds) {
+    throw "MinTypingDelayMilliseconds must be less than or equal to MaxTypingDelayMilliseconds."
+}
+
 $edgePath = Get-EdgePath
 
 Write-Host "Edge: $edgePath"
@@ -71,7 +82,8 @@ if ($OpenDirectUrl) {
         $url = Get-SearchUrl -Query $query
         Write-Host "Searching: $query"
         Start-Process -FilePath $edgePath -ArgumentList $url
-        Start-Sleep -Seconds $DelaySeconds
+        $delay = Get-Random -Minimum $MinDelaySeconds -Maximum ($MaxDelaySeconds + 1)
+        Start-Sleep -Seconds $delay
     }
 }
 else {
@@ -102,7 +114,8 @@ else {
 
         Start-Sleep -Milliseconds 200
         [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
-        Start-Sleep -Seconds $DelaySeconds
+        $delay = Get-Random -Minimum $MinDelaySeconds -Maximum ($MaxDelaySeconds + 1)
+        Start-Sleep -Seconds $delay
     }
 }
 
