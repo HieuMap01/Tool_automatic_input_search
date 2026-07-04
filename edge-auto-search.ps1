@@ -1,9 +1,11 @@
 param(
     [string]$QueriesPath = (Join-Path $PSScriptRoot "queries.txt"),
     [int]$DelaySeconds = 4,
+    [int]$TypingDelayMilliseconds = 120,
     [ValidateSet("Bing", "Google", "DuckDuckGo")]
     [string]$SearchEngine = "Bing",
-    [switch]$OpenDirectUrl
+    [switch]$OpenDirectUrl,
+    [switch]$PasteInstantly
 )
 
 Set-StrictMode -Version Latest
@@ -34,6 +36,15 @@ function Get-SearchUrl {
         "Google" { return "https://www.google.com/search?q=$encoded" }
         "DuckDuckGo" { return "https://duckduckgo.com/?q=$encoded" }
         default { return "https://www.bing.com/search?q=$encoded" }
+    }
+}
+
+function Send-TextSlow {
+    param([Parameter(Mandatory)] [string]$Text)
+
+    foreach ($character in $Text.ToCharArray()) {
+        [System.Windows.Forms.SendKeys]::SendWait([string]$character)
+        Start-Sleep -Milliseconds $TypingDelayMilliseconds
     }
 }
 
@@ -77,11 +88,18 @@ else {
         }
 
         Write-Host "Searching: $query"
-        Set-Clipboard -Value $query
-        Start-Sleep -Milliseconds 200
         [System.Windows.Forms.SendKeys]::SendWait("^l")
         Start-Sleep -Milliseconds 200
-        [System.Windows.Forms.SendKeys]::SendWait("^v")
+
+        if ($PasteInstantly) {
+            Set-Clipboard -Value $query
+            Start-Sleep -Milliseconds 200
+            [System.Windows.Forms.SendKeys]::SendWait("^v")
+        }
+        else {
+            Send-TextSlow -Text $query
+        }
+
         Start-Sleep -Milliseconds 200
         [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
         Start-Sleep -Seconds $DelaySeconds

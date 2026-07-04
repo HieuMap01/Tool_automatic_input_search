@@ -30,6 +30,20 @@ Doi thoi gian cho:
 .\edge-auto-search.ps1 -DelaySeconds 12
 ```
 
+Chinh toc do nhap tung ky tu:
+
+```powershell
+.\edge-auto-search.ps1 -TypingDelayMilliseconds 250
+```
+
+So cang lon thi go cang cham. Mac dinh la 120 mili giay moi ky tu.
+
+Dan ca tu khoa ngay lap tuc, nhanh hon nhap tung ky tu:
+
+```powershell
+.\edge-auto-search.ps1 -PasteInstantly
+```
+
 Mo truc tiep URL search, khong go vao thanh dia chi:
 
 ```powershell
